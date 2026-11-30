@@ -162,6 +162,12 @@ func (c *Client) assignPartitionCallbacks() {
 	}
 }
 
+// KgoClient return an underlying franz-go kafka client.
+// Use it with extreme caution!
+func (c *Client) KgoClient() *kgo.Client {
+	return c.client
+}
+
 func (c *Client) Close() {
 	close(c.shutdown)
 	c.wg.Wait()
