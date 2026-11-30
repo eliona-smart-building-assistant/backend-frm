@@ -169,3 +169,11 @@ func ResetOffsetsTo(ts time.Time) Opt {
 		c.opts = append(c.opts, kgo.ConsumeResetOffset(kgo.NewOffset().AfterMilli(ts.UnixMilli())))
 	}
 }
+
+// WithMaxMessageBytes mirrors kafka's max.message.bytes setting.
+// Set with to whatever maximum message size you expect to send
+func WithMaxMessageBytes(size int) Opt {
+	return func(c *Client) {
+		c.opts = append(c.opts, kgo.ProducerBatchMaxBytes(int32(size)))
+	}
+}
